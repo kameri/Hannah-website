@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ project.title }} – Hannah Community Development Project</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ========== COLOURS ========== */
+    :root {
+      --purple: #4A1C6B;
+      --purple-dark: #3A1455;
+      --yellow: #F4C430;
+      --yellow-hover: #e6b52a;
+      --white: #ffffff;
+      --text-dark: #2d2d2d;
+      --light-bg: #f8f9fa;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      background: var(--purple);
+      color: white;
+      padding: 0.9rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon i {
+      font-size: 1.4rem;
+      color: var(--purple);
+    }
+
+    .logo-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: white;
+    }
+
+    .logo-text p {
+      font-size: 0.7rem;
+      color: var(--yellow);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .nav a {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      padding: 0.3rem 0;
+      transition: color 0.25s;
+    }
+
+    .nav a:hover {
+      color: var(--yellow);
+    }
+
+    .nav a.active {
+      color: white;
+    }
+
+    .nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 2px;
+    }
+
+    .donate-btn {
+      background: var(--yellow);
+      color: var(--purple-dark);
+      font-weight: 700;
+      padding: 0.55rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background 0.25s;
+    }
+
+    .donate-btn:hover {
+      background: var(--yellow-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ========== BREADCRUMB & TITLE ========== */
+    .project-header {
+      background: #fafafa;
+      padding: 1.8rem 1.5rem 2.2rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .project-header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 1.2rem;
+    }
+
+    .breadcrumb a {
+      color: var(--purple);
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #28a745;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-title {
+      font-size: 2.3rem;
+      color: var(--purple);
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      line-height: 1.25;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .meta-item i {
+      color: var(--purple);
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .project-body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+    }
+
+    /* Left Column */
+    .main-image {
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .main-image img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--purple);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      margin-top: 2.2rem;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .description p {
+      font-size: 1.02rem;
+      color: #444;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    /* Impact Stats */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .impact-item {
+      background: var(--light-bg);
+      border-radius: 12px;
+      padding: 1.3rem 1rem;
+      text-align: center;
+    }
+
+    .impact-item .number {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 0.3rem;
+    }
+
+    .impact-item .label {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .impact-item i {
+      font-size: 1.3rem;
+      color: var(--yellow);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      height: 130px;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white;
+      font-size: 0.75rem;
+      padding: 1.5rem 0.6rem 0.5rem;
+    }
+
+    /* Right Sidebar */
+    .sidebar-card {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    .sidebar-card h3 {
+      font-size: 1.15rem;
+      color: var(--purple);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-card h3 i {
+      color: var(--yellow);
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: #444;
+    }
+
+    .info-list li i {
+      color: var(--purple);
+      margin-top: 3px;
+      width: 18px;
+    }
+
+    .info-list strong {
+      color: #222;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--yellow);
+      color: var(--purple-dark);
+      font-weight: 700;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+      transition: background 0.25s;
+    }
+
+    .back-btn:hover {
+      background: var(--yellow-hover);
+    }
+
+    /* Documents */
+    .doc-list {
+      list-style: none;
+    }
+
+    .doc-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .doc-list li:last-child {
+      border-bottom: none;
+    }
+
+    .doc-info {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .doc-info i {
+      font-size: 1.4rem;
+      color: #e74c3c;
+    }
+
+    .doc-info .doc-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--purple);
+    }
+
+    .doc-info .doc-size {
+      font-size: 0.8rem;
+      color: #888;
+    }
+
+    .download-btn {
+      color: var(--purple);
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+
+    .download-btn:hover {
+      color: var(--yellow);
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--purple);
+      color: white;
+      padding: 3.5rem 1.5rem 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+    }
+
+    .footer h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1.1rem;
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    .footer p, .footer a, .footer li {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.7;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.45rem;
+    }
+
+    .footer ul a:hover {
+      color: var(--yellow);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.9rem;
+      margin-top: 0.8rem;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+    }
+
+    .social-links a:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--purple);
+    }
+
+    .copyright {
+      max-width: 1200px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 992px) {
+      .project-body {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--purple-dark);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.2rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.35s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+
+      .nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav a.active::after {
+        display: none;
+      }
+
+      .nav a.active {
+        color: var(--yellow);
+      }
+
+      .donate-btn {
+        display: none;
+      }
+
+      .project-title {
+        font-size: 1.8rem;
+      }
+
+      .impact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-text h1 {
+        font-size: 1rem;
+      }
+
+      .logo-text p {
+        font-size: 0.65rem;
+      }
+
+      .project-title {
+        font-size: 1.55rem;
+      }
+
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head><body>
+<header class="header"><div class="header-container"><a href="{% url 'home' %}" class="logo"><div class="logo-icon"><i class="fas fa-users"></i></div><div class="logo-text"><h1>Hannah Community Development Project</h1><p>Empowering People. Strengthening Communities.</p></div></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+<nav class="nav" id="mainNav"><a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}">About Us</a><a href="{% url 'projects' %}" class="active">Projects</a></nav></div></header>
+
+<section class="project-header"><div class="project-header-container">
+<div class="breadcrumb"><a href="{% url 'home' %}">Home</a> &nbsp;›&nbsp; <a href="{% url 'projects' %}">Projects</a> &nbsp;›&nbsp; <span>{{ project.title }}</span></div>
+<div class="status-badge"><i class="fas fa-check-circle"></i> {{ project.status_label }}</div>
+<h1 class="project-title">{{ project.title }}</h1>
+<div class="meta-row">
+<div class="meta-item"><i class="fas fa-map-marker-alt"></i><span>{{ project.location }}</span></div>
+<div class="meta-item"><i class="fas fa-calendar-alt"></i><span>Created: {{ project.created_at|date:"F j, Y" }}</span></div>
+<div class="meta-item"><i class="fas fa-play-circle"></i><span>Start: {{ project.start_date|date:"F j, Y" }}</span></div>
+{% if project.end_date %}<div class="meta-item"><i class="fas fa-flag-checkered"></i><span>End: {{ project.end_date|date:"F j, Y" }}</span></div>{% endif %}
+</div></div></section>
+
+<div class="project-body">
+<div class="main-column">
+<div class="main-image">{% if project.main_image %}<img src="{{ project.main_image.url }}" alt="{{ project.title }}">{% else %}<div style="height:320px;background:#f3eef8;display:flex;align-items:center;justify-content:center;color:var(--purple);font-size:4rem;"><i class="fas fa-image"></i></div>{% endif %}</div>
+<h2 class="section-title">Project Description</h2>
+<div class="description">{{ project.description|linebreaks }}</div>
+
+{% if impacts %}
+<h2 class="section-title">Impact</h2>
+<div class="impact-grid">{% for impact in impacts %}<div class="impact-item"><i class="{{ impact.icon }}"></i><div class="number">{{ impact.value }}</div><div class="label">{{ impact.label }}</div></div>{% endfor %}</div>
+{% endif %}
+
+{% if gallery %}
+<h2 class="section-title">Project Gallery</h2>
+<div class="gallery">{% for image in gallery %}<div class="gallery-item"><img src="{{ image.image.url }}" alt="{{ image.caption|default:project.title }}">{% if image.caption %}<div class="caption">{{ image.caption }}</div>{% endif %}</div>{% endfor %}</div>
+{% endif %}
+</div>
+
+<aside class="sidebar">
+<div class="sidebar-card"><h3><i class="fas fa-info-circle"></i> Project Information</h3><ul class="info-list">
+<li><i class="fas fa-circle" style="color:#28a745;font-size:0.7rem;"></i><div><strong>Project Status</strong><br>{{ project.status_label }}</div></li>
+<li><i class="fas fa-map-marker-alt"></i><div><strong>Location</strong><br>{{ project.location }}</div></li>
+{% if project.focus_area %}<li><i class="fas fa-bullseye"></i><div><strong>Focus Area</strong><br>{{ project.focus_area }}</div></li>{% endif %}
+{% if project.beneficiaries %}<li><i class="fas fa-users"></i><div><strong>Beneficiaries</strong><br>{{ project.beneficiaries }}</div></li>{% endif %}
+{% if project.partners %}<li><i class="fas fa-handshake"></i><div><strong>Partners</strong><br>{{ project.partners|linebreaksbr }}</div></li>{% endif %}
+</ul><a href="{% url 'projects' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Projects</a></div>
+
+{% if documents %}
+<div class="sidebar-card"><h3><i class="fas fa-file-alt"></i> Documents</h3><ul class="doc-list">
+{% for document in documents %}<li><div class="doc-info"><i class="fas fa-file-alt"></i><div><div class="doc-name">{{ document.title }}</div></div></div><a href="{{ document.file.url }}" class="download-btn" title="Download" target="_blank" rel="noopener"><i class="fas fa-download"></i></a></li>{% endfor %}
+</ul></div>
+{% endif %}
+</aside>
+</div>
+
+<footer class="footer"><div class="footer-container">
+<div><h4>Hannah Community Development Project</h4><p>Empowering communities. Transforming lives. Building a better future together.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+<div><h4>Quick Links</h4><ul><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'about' %}">About Us</a></li><li><a href="{% url 'projects' %}">Projects</a></li><li><a href="{% url 'team' %}">Team</a></li></ul></div>
+<div><h4>Our Work</h4><ul><li><a href="{% url 'projects' %}">Completed Projects</a></li><li><a href="{% url 'projects' %}">Upcoming Projects</a></li></ul></div>
+<div><h4>Get Involved</h4><p>Together, we can create lasting change.</p><a href="#" class="donate-btn" style="display:inline-block;margin-top:1rem;"><i class="fas fa-heart"></i> Donate Now</a></div>
+</div><div class="copyright">© {% now "Y" %} Hannah Community Development Project. All rights reserved.</div></footer>
+<script>const menuToggle=document.getElementById('menuToggle'),mainNav=document.getElementById('mainNav');menuToggle.addEventListener('click',()=>{mainNav.classList.toggle('open');const icon=menuToggle.querySelector('i');icon.classList.toggle('fa-bars');icon.classList.toggle('fa-times');});document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('open');const icon=menuToggle.querySelector('i');icon.classList.add('fa-bars');icon.classList.remove('fa-times');}));</script>
+</body>
+</html>

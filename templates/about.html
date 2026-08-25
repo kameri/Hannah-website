@@ -1,0 +1,551 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Hannah Community Development Project</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ========== COLOURS ========== */
+    :root {
+      --purple: #4A1C6B;
+      --purple-dark: #3A1455;
+      --yellow: #F4C430;
+      --yellow-hover: #e6b52a;
+      --white: #ffffff;
+      --text-dark: #2d2d2d;
+      --light-purple: #f3eef8;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      background: var(--purple);
+      color: white;
+      padding: 0.9rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon i {
+      font-size: 1.4rem;
+      color: var(--purple);
+    }
+
+    .logo-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: white;
+    }
+
+    .logo-text p {
+      font-size: 0.7rem;
+      color: var(--yellow);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .nav a {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      padding: 0.3rem 0;
+      transition: color 0.25s;
+    }
+
+    .nav a:hover {
+      color: var(--yellow);
+    }
+
+    .nav a.active {
+      color: white;
+    }
+
+    .nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 2px;
+    }
+
+    .donate-btn {
+      background: var(--yellow);
+      color: var(--purple-dark);
+      font-weight: 700;
+      padding: 0.55rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background 0.25s;
+    }
+
+    .donate-btn:hover {
+      background: var(--yellow-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* ========== HERO ========== */
+    .about-hero {
+      background: linear-gradient(135deg, #5c2d91 0%, #4A1C6B 100%);
+      color: white;
+      padding: 4rem 1.5rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-hero h1 span {
+      display: block;
+    }
+
+    .yellow-line {
+      width: 60px;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-hero p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      opacity: 0.95;
+      max-width: 540px;
+    }
+
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 280px;
+    }
+
+    /* ========== STORY SECTION ========== */
+    .story-section {
+      padding: 4.5rem 1.5rem;
+      background: white;
+    }
+
+    .story-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .story-content h2 {
+      font-size: 1.9rem;
+      color: var(--purple);
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .story-content .yellow-line {
+      margin-bottom: 1.4rem;
+    }
+
+    .story-content p {
+      font-size: 1.02rem;
+      color: #444;
+      line-height: 1.8;
+      margin-bottom: 1.1rem;
+    }
+
+    .story-content .highlight {
+      font-weight: 600;
+      color: var(--purple);
+      font-style: italic;
+    }
+
+    .story-image {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 340px;
+    }
+
+    /* ========== VALUES SECTION ========== */
+    .values-section {
+      padding: 4rem 1.5rem 5rem;
+      background: #fafafa;
+    }
+
+    .values-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .values-container h2 {
+      font-size: 1.9rem;
+      color: var(--purple);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .values-container .yellow-line {
+      margin: 0 auto 2.8rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .value-card {
+      background: white;
+      border-radius: 14px;
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    .value-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--light-purple);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.3rem;
+    }
+
+    .value-icon i {
+      font-size: 1.5rem;
+      color: var(--purple);
+    }
+
+    .value-card h3 {
+      font-size: 1.3rem;
+      color: var(--purple);
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .value-card p {
+      font-size: 0.98rem;
+      color: #555;
+      line-height: 1.65;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--purple);
+      color: white;
+      padding: 3.5rem 1.5rem 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 2.5rem;
+    }
+
+    .footer h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1.1rem;
+      color: var(--yellow);
+      font-weight: 600;
+    }
+
+    .footer p, .footer a, .footer li {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.7;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.45rem;
+    }
+
+    .footer ul a:hover {
+      color: var(--yellow);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-item i {
+      color: var(--yellow);
+      margin-top: 4px;
+      width: 16px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.9rem;
+      margin-top: 0.8rem;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+    }
+
+    .social-links a:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--purple);
+    }
+
+    .copyright {
+      max-width: 1200px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 992px) {
+      .about-hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-hero p {
+        margin: 0 auto;
+      }
+
+      .hero-illustration {
+        order: -1;
+      }
+
+      .story-container {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--purple-dark);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.2rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.35s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+
+      .nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav a.active::after {
+        display: none;
+      }
+
+      .nav a.active {
+        color: var(--yellow);
+      }
+
+      .donate-btn {
+        display: none;
+      }
+
+      .about-hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-text h1 {
+        font-size: 1rem;
+      }
+
+      .logo-text p {
+        font-size: 0.65rem;
+      }
+
+      .about-hero h1 {
+        font-size: 1.85rem;
+      }
+    }
+  </style>
+</head><body>
+<header class="header"><div class="header-container">
+<a href="{% url 'home' %}" class="logo"><div class="logo-icon"><i class="fas fa-users"></i></div><div class="logo-text"><h1>Hannah Community Development Project</h1><p>Building Stronger Families. Transforming Communities.</p></div></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+<nav class="nav" id="mainNav">
+<a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}" class="active">About</a><a href="{% url 'projects' %}">Projects</a><a href="{% url 'team' %}">Team</a>
+</nav></div></header>
+
+<section class="about-hero"><div class="about-hero-container"><div>
+<h1>About Us –<br><span>A Centre of Love and Hope</span></h1><div class="yellow-line"></div>
+<p>Hannah Community Development Project is a faith-based nonprofit organization registered in Kenya, working in Kamukunji and surrounding areas of Nairobi County. We empower youth, women, children and the elderly through holistic programs that promote dignity, opportunity and lasting change. Inspired by 1 Peter 4:10, we believe every person has a gift to share, and together we can reflect God’s love in practical ways.</p>
+</div><div class="hero-illustration"><div style="text-align:center;"><div style="font-size:5rem;color:rgba(255,255,255,0.25);margin-bottom:0.5rem;"><i class="fas fa-heart"></i></div><div style="display:flex;justify-content:center;gap:1.2rem;font-size:2.8rem;color:rgba(255,255,255,0.4);"><i class="fas fa-child"></i><i class="fas fa-female"></i><i class="fas fa-male"></i></div></div></div></div></section>
+
+<section class="story-section"><div class="story-container"><div class="story-content"><h2>Our Story</h2><div class="yellow-line"></div>
+<p>Hannah Community Development Project began with a simple burden: to be a light in our community. What started as a small outreach to vulnerable children and families has grown into a sustainable ministry of love, training and transformation.</p>
+<p>Rooted in faith and guided by compassion, we serve with humility and excellence. We walk alongside families, equip leaders, and create opportunities for people to rise and thrive.</p>
+<p class="highlight">We are Hannah. We are family. We are hope.</p></div>
+<div class="story-image"><img src="{% static 'images/ab.jpeg' %}" alt="Hannah Community members smiling together" onerror="this.style.display='none'"></div></div></section>
+
+<section class="values-section"><div class="values-container"><h2>Our Values</h2><div class="yellow-line"></div><div class="values-grid">
+<div class="value-card"><div class="value-icon"><i class="fas fa-heart"></i></div><h3>Love</h3><p>We love unconditionally, just as Christ loves us. Love is the foundation of everything we do.</p></div>
+<div class="value-card"><div class="value-icon"><i class="fas fa-shield-alt"></i></div><h3>Integrity</h3><p>We serve with honesty, transparency and accountability in all our relationships and actions.</p></div>
+<div class="value-card"><div class="value-icon"><i class="fas fa-hands-helping"></i></div><h3>Empowerment</h3><p>We equip and uplift individuals to discover their potential and build a better future.</p></div>
+</div></div></section>
+
+<footer class="footer"><div class="footer-container">
+<div><h4>Hannah Community Development Project</h4><p>We are a faith-based nonprofit dedicated to serving youth, women, children and the elderly in Kamukunji, Kenya.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fas fa-envelope"></i></a></div></div>
+<div><h4>Quick Links</h4><ul><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'about' %}">About</a></li><li><a href="{% url 'projects' %}">Projects</a></li><li><a href="{% url 'team' %}">Team</a></li></ul></div>
+<div><h4>Our Programs</h4><ul><li><a href="#">Youth Empowerment</a></li><li><a href="#">Women’s Empowerment</a></li><li><a href="#">Child Support & Education</a></li><li><a href="#">Elderly Care</a></li><li><a href="#">Community Outreach</a></li></ul></div>
+<div><h4>Contact Us</h4><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Kamukunji, Nairobi, Kenya</span></div><div class="contact-item"><i class="fas fa-envelope"></i><span>info@hannahcdp.org</span></div><div class="contact-item"><i class="fas fa-phone"></i><span>+254 700 123 456</span></div><div class="contact-item"><i class="fas fa-clock"></i><span>Mon – Fri: 8:00 AM – 5:00 PM</span></div></div>
+</div><div class="copyright">© {% now "Y" %} Hannah Community Development Project. All rights reserved.</div></footer>
+<script>const menuToggle=document.getElementById('menuToggle'),mainNav=document.getElementById('mainNav');menuToggle.addEventListener('click',()=>{mainNav.classList.toggle('open');const icon=menuToggle.querySelector('i');icon.classList.toggle('fa-bars');icon.classList.toggle('fa-times');});document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('open');const icon=menuToggle.querySelector('i');icon.classList.add('fa-bars');icon.classList.remove('fa-times');}));</script>
+</body>
+</html>
